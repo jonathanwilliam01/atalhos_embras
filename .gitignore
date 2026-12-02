@@ -47,3 +47,6 @@ notas.md
 # System files
 .DS_Store
 Thumbs.db
+
+# Gerado por scripts/expor-dados.mjs
+/src/assets/dados.json

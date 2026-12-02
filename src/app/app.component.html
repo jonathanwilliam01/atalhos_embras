@@ -1,5 +1,5 @@
 <app-epoca></app-epoca>
-<app-header #cabecalho (componentSelected)="setComponent($event)" (verNotasVersao)="abrirNotasVersao()" (pesquisar)="buscar($event)" (focarResultados)="irParaResultados($event)"></app-header>
+<app-header #cabecalho (componentSelected)="setComponent($event)" (verNotasVersao)="abrirNotasVersao()" (verSobreFerramentas)="sobreFerramentas = true" (pesquisar)="buscar($event)" (focarResultados)="irParaResultados($event)"></app-header>
 
 <!-- Modais e tela Clientes só baixam quando usados. -->
 @defer (when notasVersaoVisivel) {
@@ -178,6 +178,23 @@
   } @loading (after 150ms) {
     <div class="busca-vazio">Carregando...</div>
   }
+}
+
+@if (sobreFerramentas) {
+  <div class="sobre-fundo" (click)="sobreFerramentas = false">
+    <div class="sobre-modal" role="dialog" aria-label="Sobre o devTools" (click)="$event.stopPropagation()">
+      <div class="sobre-topo">
+        <h2><i class="fa-solid fa-circle-info"></i> Sobre o devTools</h2>
+        <button type="button" class="sobre-fechar" (click)="sobreFerramentas = false" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p>O devTools é um projeto criado por Jonathan William com o intuito de agrupar ferramentas do dia a dia em um só lugar.</p>
+      <p>Aqui no portal ele aparece embutido, com início, notas e tarefas, sem precisar sair do Atalhos Embras. Também dá para abrir sozinho em <a href="https://dev-tools-cards.vercel.app" target="_blank" rel="noopener">dev-tools-cards.vercel.app</a>.</p>
+    </div>
+  </div>
+}
+
+@if (currentComponent === 'ferramentas') {
+  <iframe class="ferramentas" src="https://dev-tools-cards.vercel.app/ferramentas?atalhos_embras=" title="devTools" allow="clipboard-read; clipboard-write"></iframe>
 }
 
 <!-- Um bloco por tela: trocar de tela recria o componente e recarrega as versões. -->

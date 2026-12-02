@@ -1,5 +1,14 @@
 {
   "functions": {
     "api/versao.js": { "maxDuration": 60 }
-  }
+  },
+  "headers": [
+    {
+      "source": "/assets/dados.json",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, s-maxage=300, stale-while-revalidate=86400" }
+      ]
+    }
+  ]
 }

@@ -54,10 +54,11 @@ export const SECOES: { id: Secao; nome: string }[] = [
   { id: 'links', nome: 'Links' }
 ];
 
-// Telas da Visão geral: todos os clientes, sem JSON próprio.
+// Telas da Visão geral, sem JSON próprio. Ferramentas embute o devTools.
 export const TELAS_GERAIS: { id: string; nome: string; icone: string }[] = [
   { id: 'clientes', nome: 'Clientes', icone: 'fa-solid fa-city' },
-  { id: 'versoes', nome: 'Versões', icone: 'fa-solid fa-code-branch' }
+  { id: 'versoes', nome: 'Versões', icone: 'fa-solid fa-code-branch' },
+  { id: 'ferramentas', nome: 'Ferramentas', icone: 'fa-solid fa-screwdriver-wrench' }
 ];
 
 export interface ItemMenu {

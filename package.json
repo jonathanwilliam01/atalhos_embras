@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "prestart": "node scripts/expor-dados.mjs",
     "start": "ng serve",
+    "prebuild": "node scripts/expor-dados.mjs",
     "build": "ng build",
     "test": "node --test tests/*.test.mjs",
     "watch": "ng build --watch --configuration development",

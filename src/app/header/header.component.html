@@ -34,7 +34,11 @@
       <div class="secao"> {{ s.nome }} </div>
       @if (s.id === 'geral') {
         @for (g of telasGerais; track g.id) {
-          <li [attr.data-tela]="g.id" role="button" tabindex="0" class="bot" [class.active]="selectedComponent === g.id" (click)="selectComponent(g.id)"> <i [class]="g.icone"></i> {{ g.nome }} </li>
+          <li [attr.data-tela]="g.id" role="button" tabindex="0" class="bot" [class.active]="selectedComponent === g.id" (click)="selectComponent(g.id)"> <i [class]="g.icone"></i> {{ g.nome }}
+            @if (g.id === 'ferramentas') {
+              <span class="bot-info" role="button" tabindex="0" title="Sobre o devTools" aria-label="Sobre o devTools" (click)="abrirSobreFerramentas($event)" (keydown.enter)="abrirSobreFerramentas($event)"><i class="fa-solid fa-circle-info"></i></span>
+            }
+          </li>
         }
       }
       @for (item of menu; track item) {

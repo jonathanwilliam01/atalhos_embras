@@ -279,3 +279,79 @@ app-root > * {
 
   .aviso-fechar { border: none; padding: 4px; color: var(--texto-4); }
 }
+
+.ferramentas {
+  position: absolute;
+  top: 9px;
+  left: 21%;
+  width: 76%;
+  height: 97%;
+  box-sizing: border-box;
+  border: 1px solid var(--borda-2);
+  border-radius: 7px;
+  background: var(--painel);
+  box-shadow: 4px 3px 15px 0px var(--sombra);
+
+  @media (max-width: 900px) {
+    position: fixed;
+    left: 0;
+    top: 56px;
+    width: 100%;
+    height: calc(100dvh - 56px);
+    border-radius: 0;
+  }
+}
+
+.sobre-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.sobre-modal {
+  width: 90%;
+  max-width: 460px;
+  padding: 18px 22px;
+  box-sizing: border-box;
+  background: var(--painel);
+  color: var(--texto);
+  border: 1px solid var(--borda-2);
+  border-radius: 10px;
+  box-shadow: 4px 3px 15px 0px var(--sombra);
+  line-height: 1.5;
+
+  p { margin: 12px 0 0; }
+  a { color: var(--destaque); }
+}
+
+.sobre-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    i { color: var(--destaque); }
+  }
+}
+
+.sobre-fechar {
+  background: none;
+  border: none;
+  color: var(--texto-3);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+
+  &:hover { color: var(--destaque); background: rgb(var(--destaque-rgb) / 0.12); }
+}

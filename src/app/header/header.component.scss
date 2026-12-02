@@ -243,6 +243,14 @@ a{
   flex-shrink: 0;
 }
 
+.bot-info {
+  margin: 0 8px 0 auto;
+  padding: 4px 6px;
+  border-radius: 50%;
+  color: var(--texto-3);
+  &:hover { color: var(--destaque); background: rgb(var(--destaque-rgb) / 0.15); }
+}
+
 .bot-tit{
   border-bottom: 1px solid var(--texto);
   margin-bottom: 6%;

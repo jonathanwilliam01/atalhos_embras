@@ -37,6 +37,7 @@ export class AppComponent implements OnInit {
   readonly linkSugestao = LINK_SUGESTAO;
   sugestaoVisivel = false;
   notasVersaoVisivel = false;
+  sobreFerramentas = false;
   ultimaVersao = ULTIMA_VERSAO;
   versaoAtual = this.ultimaVersao?.versao ?? '';
   private platformId = inject(PLATFORM_ID);
@@ -139,6 +140,9 @@ export class AppComponent implements OnInit {
       link?.click();
     });
   }
+
+  @HostListener('document:keydown.escape')
+  fecharSobreFerramentas() { this.sobreFerramentas = false; }
 
   // Setas percorrem os resultados da busca; Enter abre o link em foco (Ctrl+Enter em segundo plano, nativo do navegador).
   // Ctrl+C copia o link em foco. Acima do primeiro volta para a busca.

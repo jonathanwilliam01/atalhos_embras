@@ -16,6 +16,7 @@ const CHAVE_AREA = 'areaMenu';
 export class HeaderComponent implements OnInit {
   @Output() componentSelected = new EventEmitter<string>();
   @Output() verNotasVersao = new EventEmitter<void>();
+  @Output() verSobreFerramentas = new EventEmitter<void>();
   @Output() pesquisar = new EventEmitter<string>();
   // true: veio do Enter (pode abrir o link direto).
   @Output() focarResultados = new EventEmitter<boolean>();
@@ -39,7 +40,7 @@ export class HeaderComponent implements OnInit {
   readonly menu = MENU;
   readonly areas = AREAS;
   readonly secoes = SECOES;
-  readonly telasGerais = TELAS_GERAIS;
+  telasGerais = TELAS_GERAIS;
   area: Area | '' = '';
 
   constructor(private elementRef: ElementRef) {}
@@ -52,7 +53,13 @@ export class HeaderComponent implements OnInit {
     this.varsPersonalizado = variaveisTema(this.cores);
     this.tema = temaAtual();
     aplicarTema(this.tema);
-    setTimeout(() => this.abrirTelaDaUrl());
+    setTimeout(() => {
+      // ?semferramentas: tira Ferramentas do menu (depois da hidratação, para não divergir do prerender).
+      if (new URLSearchParams(location.search).has('semferramentas')) {
+        this.telasGerais = TELAS_GERAIS.filter(g => g.id !== 'ferramentas');
+      }
+      this.abrirTelaDaUrl();
+    });
   }
 
   // O index.html aplica o tema salvo antes do Angular carregar.
@@ -98,10 +105,15 @@ export class HeaderComponent implements OnInit {
       return;
     }
     const t = telaPorId(tela);
-    if (!t && !TELAS_GERAIS.some(g => g.id === tela)) return;
+    if (!t && !this.telasGerais.some(g => g.id === tela)) return;
     // Tela fora da área filtrada: volta para todas as áreas.
     if (t && !this.visivel(t)) this.mudarArea('');
     this.selectComponent(tela, MENU.find(m => t && m.telas?.includes(t))?.grupo ?? null);
+  }
+
+  abrirSobreFerramentas(event: Event) {
+    event.stopPropagation();
+    this.verSobreFerramentas.emit();
   }
 
   abrirNotasVersao(event: Event) {

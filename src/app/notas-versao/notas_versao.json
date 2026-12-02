@@ -262,6 +262,13 @@
       "descricao": [
         { "tipo": "novidade", "texto": "Adicionado Nova Iguaçu no E-Gov e no E-Gov Homolog." }
       ]
+    },
+    {
+      "versao": "V4.26.12.01",
+      "data": "02/12/2026",
+      "descricao": [
+        { "tipo": "novidade", "texto": "Nova tela Ferramentas, abaixo de Versões no menu: o devTools com início, notas e tarefas, sem sair do portal." }
+      ]
     }
   ]
 }

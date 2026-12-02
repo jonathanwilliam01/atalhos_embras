@@ -98,6 +98,7 @@ const sistemas = {
 
 // Retorna { url: versão | null | false } de todos os clientes ativos do sistema; false = não respondeu.
 module.exports = async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
   const sistema = sistemas[req.query.sistema];
   if (!sistema) return res.status(400).json({ erro: 'Sistema inválido' });
 
