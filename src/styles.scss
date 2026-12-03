@@ -355,3 +355,14 @@ app-root > * {
 
   &:hover { color: var(--destaque); background: rgb(var(--destaque-rgb) / 0.12); }
 }
+
+.welcome-notas-btn { white-space: nowrap; }
+
+.welcome-em-breve {
+  cursor: not-allowed;
+  border-color: rgb(var(--destaque-rgb) / 0.3) !important;
+  color: rgb(var(--destaque-rgb) / 0.5) !important;
+  &:hover { background-color: transparent !important; }
+  i { color: inherit !important; }
+  .welcome-notas-btn-versao { background-color: var(--destaque) !important; color: var(--sobre-destaque) !important; }
+}

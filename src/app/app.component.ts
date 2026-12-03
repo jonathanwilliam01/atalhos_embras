@@ -14,6 +14,7 @@ import { SugestaoComponent } from './sugestao/sugestao.component';
 import { VersoesClientesService } from './versoes/versoes-clientes.service';
 import { copiarVersao } from './shared/copiar-versao';
 import { EpocaComponent } from './epoca/epoca.component';
+import { ExtensaoComponent } from './extensao/extensao.component';
 import { adiarBackupAnotacoes, marcarBackupAnotacoes, precisaBackupAnotacoes } from './clientes/anotacoes';
 
 const CHAVE_NOTAS = 'notasVersaoVistas';
@@ -25,7 +26,7 @@ const DIAS_EXIBINDO_NOTAS = 7;
 
 @Component({
     selector: 'app-root',
-    imports: [CommonModule, HeaderComponent, SistemaLinksComponent, NotasVersaoComponent, SugestaoComponent, ClientesComponent, EpocaComponent],
+    imports: [CommonModule, HeaderComponent, SistemaLinksComponent, NotasVersaoComponent, SugestaoComponent, ClientesComponent, EpocaComponent, ExtensaoComponent],
     templateUrl: './app.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./app.component.scss']
@@ -38,6 +39,7 @@ export class AppComponent implements OnInit {
   sugestaoVisivel = false;
   notasVersaoVisivel = false;
   sobreFerramentas = false;
+  extensaoVisivel = false;
   ultimaVersao = ULTIMA_VERSAO;
   versaoAtual = this.ultimaVersao?.versao ?? '';
   private platformId = inject(PLATFORM_ID);
@@ -142,7 +144,7 @@ export class AppComponent implements OnInit {
   }
 
   @HostListener('document:keydown.escape')
-  fecharSobreFerramentas() { this.sobreFerramentas = false; }
+  fecharSobreFerramentas() { this.sobreFerramentas = false; this.extensaoVisivel = false; }
 
   // Setas percorrem os resultados da busca; Enter abre o link em foco (Ctrl+Enter em segundo plano, nativo do navegador).
   // Ctrl+C copia o link em foco. Acima do primeiro volta para a busca.

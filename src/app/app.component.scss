@@ -296,7 +296,15 @@
 
 .welcome-botoes {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 10px;
+}
+
+.welcome-botoes-sec {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -389,6 +397,7 @@
 
 @media (max-width: 900px) {
   .welcome-botoes { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .welcome-botoes-sec { display: contents; }
 
   .welcome-box {
     position: fixed;

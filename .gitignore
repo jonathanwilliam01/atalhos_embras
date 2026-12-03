@@ -48,5 +48,6 @@ notas.md
 .DS_Store
 Thumbs.db
 
-# Gerado por scripts/expor-dados.mjs
+# Gerado por scripts/expor-dados.mjs e scripts/extensao.mjs
 /src/assets/dados.json
+/src/assets/atalhos-embras-extensao.zip

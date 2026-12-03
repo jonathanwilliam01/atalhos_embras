@@ -269,6 +269,13 @@
       "descricao": [
         { "tipo": "novidade", "texto": "Nova tela Ferramentas, abaixo de Versões no menu: o devTools com início, notas e tarefas, sem sair do portal." }
       ]
+    },
+    {
+      "versao": "V4.26.12.02",
+      "data": "03/12/2026",
+      "descricao": [
+        { "tipo": "novidade", "texto": "Botão Extensão na tela inicial, ainda desativado (Em breve): em breve um popup do navegador (Alt+Q) para buscar os links sem abrir o portal." }
+      ]
     }
   ]
 }

@@ -9,6 +9,12 @@
   <app-sugestao [visible]="sugestaoVisivel" [link]="linkSugestao" [origem]="'Atalhos Embras ' + versaoAtual" (close)="sugestaoVisivel = false"></app-sugestao>
 }
 
+@defer (when extensaoVisivel) {
+  @if (extensaoVisivel) {
+    <app-extensao (close)="extensaoVisivel = false"></app-extensao>
+  }
+}
+
 @if (!currentComponent) {
   <div class="welcome-box">
     <div class="welcome-content" [class.com-atalhos]="favoritos.favoritos.length || favoritos.recentes.length">
@@ -91,10 +97,17 @@
           Notas de versão
           <span class="welcome-notas-btn-versao">{{ versaoAtual }}</span>
         </button>
-        <button class="welcome-compartilhar-btn" (click)="compartilhar()" title="Convidar um colega para usar o Atalhos Embras">
-          <i class="fa-solid" [class.fa-share-nodes]="!conviteCopiado" [class.fa-check]="conviteCopiado"></i>
-          {{ conviteCopiado ? 'Convite copiado!' : 'Compartilhar' }}
-        </button>
+        <div class="welcome-botoes-sec">
+          <button class="welcome-compartilhar-btn" (click)="compartilhar()" title="Convidar um colega para usar o Atalhos Embras">
+            <i class="fa-solid" [class.fa-share-nodes]="!conviteCopiado" [class.fa-check]="conviteCopiado"></i>
+            {{ conviteCopiado ? 'Convite copiado!' : 'Compartilhar' }}
+          </button>
+          <button class="welcome-compartilhar-btn welcome-em-breve" disabled title="Em breve: buscar os links em um popup do navegador (Alt+Q)">
+            <i class="fa-solid fa-puzzle-piece"></i>
+            Extensão
+            <span class="welcome-notas-btn-versao">Em breve</span>
+          </button>
+        </div>
       </div>
       <div class="welcome-sugestoes">
         <i class="fa-solid fa-envelope"></i>

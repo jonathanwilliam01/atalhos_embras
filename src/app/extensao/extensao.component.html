@@ -1,0 +1,42 @@
+<div class="sobre-fundo" (click)="close.emit()">
+  <div class="sobre-modal ext-modal" role="dialog" aria-label="Extensão para o navegador" (click)="$event.stopPropagation()">
+    <div class="sobre-topo">
+      <h2><i class="fa-solid fa-puzzle-piece"></i> Extensão para o navegador</h2>
+      <button type="button" class="sobre-fechar" (click)="close.emit()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p>
+      Busque qualquer cliente ou sistema sem abrir o portal: <kbd>Alt</kbd> + <kbd>Q</kbd> abre um popup com caixa de pesquisa.
+      Cada link tem favorito e cópia (só o link ou com o nome do cliente), e o cliente mostra site, telefone e endereço.
+    </p>
+    <a class="ext-baixar" href="assets/atalhos-embras-extensao.zip" download="atalhos-embras-extensao.zip">
+      <i class="fa-solid fa-download"></i> Baixar extensão <span>{{ versao }}</span>
+    </a>
+
+    <div class="ext-abas" role="tablist">
+      @for (n of navegadores; track n.id) {
+        <button type="button" role="tab" [attr.aria-selected]="atual === n.id" [class.ativa]="atual === n.id" (click)="atual = n.id">{{ n.nome }}</button>
+      }
+    </div>
+
+    <ol class="ext-passos">
+      <li>Descompacte o zip em uma pasta fixa (não apague a pasta depois).</li>
+      <li>
+        Copie o endereço da página de extensões do {{ navegador.nome }} e cole em uma nova aba:
+        <button type="button" class="ext-copiar" (click)="copiarPagina()">
+          <i class="fa-solid" [class.fa-copy]="!copiado" [class.fa-check]="copiado"></i>
+          <code>{{ navegador.pagina }}</code>
+        </button>
+      </li>
+      @for (p of navegador.passos; track p) {
+        <li [innerHTML]="p"></li>
+      }
+    </ol>
+
+    <p class="ext-nota">
+      <b>Atalho:</b> <kbd>Alt</kbd> + <kbd>Q</kbd>, feito para uma mão só. Se o popup não abrir ou o atalho conflitar, defina outro em {{ paginaAtalhos }}.
+    </p>
+    <p class="ext-nota">
+      <b>Atualizar:</b> os links se atualizam sozinhos pelo portal. Só baixe de novo quando sair versão nova da extensão: sobrescreva a pasta e recarregue a extensão.
+    </p>
+  </div>
+</div>

@@ -14,6 +14,7 @@ O antigo Atalhos Tributário (https://projeto-tributario.vercel.app/) redirecion
 - **Clientes**: grade com o brasão de cada município, **Meus clientes** fixados no topo pela estrela e filtro por nome ou estado; clicar abre um painel com endereço, telefone e site da prefeitura e todos os links do cliente com a versão de cada um (`#clientes/<cidade>-<uf>` abre direto).
 - **Versões**: clientes × sistemas numa tabela, destacando desatualizados e quem não respondeu.
 - **Ferramentas**: devTools (https://dev-tools-cards.vercel.app) embutido em iframe (`?semferramentas` na URL esconde a tela).
+- **Extensão do navegador** (`extensao/`, Chrome, Edge, Firefox e Vivaldi): **Alt+Q** abre um popup com busca, favoritos, mais usados, recentes, aba atual (links do cliente da aba aberta), versão do sistema em cada link, copiar link (ou com o nome do cliente) e a ficha do cliente. O botão **Extensão** da tela inicial baixa o zip (gerado no build por `scripts/extensao.mjs`) e explica a instalação em cada navegador. Os links vêm embutidos e se atualizam pelo `/assets/dados.json`.
 - **Dados para outros apps**: `/assets/dados.json` (gerado no build por `scripts/expor-dados.mjs`) traz telas, links e clientes (ficha + links por sistema); versões vêm de `/api/versao?sistema=<chave>`. Ambos com CORS aberto (usado pelo git-calm).
 - **E-Gov**: produção, homologação, configurações, Nova Segunda Via, ITBI e Transparência E-Gov.
 - **IssOnline** (produção e homologação), **Facilita-SP / Jucesp** e **Atende Mais**.
