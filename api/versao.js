@@ -93,7 +93,8 @@ const sistemas = {
   gcc: { dados: require('../src/app/dados/gcc.json'), versao: versaoApi },
   pessoas: { dados: require('../src/app/dados/pessoas.json'), versao: versaoApi },
   suprimentos: { dados: require('../src/app/dados/suprimentos.json'), versao: versaoApi },
-  'atende-mais': { dados: require('../src/app/dados/atende-mais.json'), versao: versaoApi }
+  'atende-mais': { dados: require('../src/app/dados/atende-mais.json'), versao: versaoApi },
+  cib: { dados: require('../src/app/dados/cib.json'), versao: versaoApi }
 };
 
 // Retorna { url: versão | null | false } de todos os clientes ativos do sistema; false = não respondeu.

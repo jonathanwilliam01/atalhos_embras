@@ -17,11 +17,11 @@ O antigo Atalhos Tributário (https://projeto-tributario.vercel.app/) redirecion
 - **Extensão do navegador** (`extensao/`, Chrome, Edge, Firefox e Vivaldi): **Alt+Q** abre um popup com busca, favoritos, mais usados, recentes, aba atual (links do cliente da aba aberta), versão do sistema em cada link, copiar link (ou com o nome do cliente) e a ficha do cliente. O botão **Extensão** da tela inicial baixa o zip (gerado no build por `scripts/extensao.mjs`) e explica a instalação em cada navegador. Os links vêm embutidos e se atualizam pelo `/assets/dados.json`.
 - **Dados para outros apps**: `/assets/dados.json` (gerado no build por `scripts/expor-dados.mjs`) traz telas, links e clientes (ficha + links por sistema); versões vêm de `/api/versao?sistema=<chave>`. Ambos com CORS aberto (usado pelo git-calm).
 - **E-Gov**: produção, homologação, configurações, Nova Segunda Via, ITBI e Transparência E-Gov.
-- **IssOnline** (produção e homologação), **Facilita-SP / Jucesp** e **Atende Mais**.
+- **IssOnline** (produção e homologação), **Facilita-SP / Jucesp**, **Atende Mais** e **CIB / SInter**.
 - **ATEN**, **GPRO WEB**, **ADM-Web**, **GCC** (Gestão de Contratos e Convênios) e **Suprimentos**.
 - **Transparência**: Portal da Transparência, Novo Transparência e Inscritos em Dívida.
 - **GoGlobal**, **Setup**, **Pessoas**, **Config Contas** e **Links Úteis** (documentação, wiki, demandas e planilhas).
-- **Versão dos clientes**: E-Gov, ITBI, IssOnline, Setup, ATEN, GPRO WEB, Transparência E-Gov, Portal da Transparência, Facilita-SP, Atende Mais, GCC, Suprimentos e Pessoas mostram a versão de cada município, destacam quem está desatualizado e quem não respondeu, com o botão **Atualizar visualização** para buscar de novo na hora.
+- **Versão dos clientes**: E-Gov, ITBI, IssOnline, Setup, ATEN, GPRO WEB, Transparência E-Gov, Portal da Transparência, Facilita-SP, Atende Mais, CIB / SInter, GCC, Suprimentos e Pessoas mostram a versão de cada município, destacam quem está desatualizado e quem não respondeu, com o botão **Atualizar visualização** para buscar de novo na hora.
 - **Links sempre em dia**: toda segunda os links são testados; endereços que mudaram e links que faltam num sistema (servidor do cliente + caminho padrão do sistema, confirmado pela versão ou pela resposta da página) vão num PR para aprovar. Cliente que entra num sistema é procurado nos outros logo no push.
 - **Cliente novo**: `node scripts/completar-links.mjs --cliente="Nome" --estado=SP --servidor=https://... --alias=pmnome --inserir` testa o cliente em todos os sistemas, inclui os confirmados e mostra a linha da nota de versão.
 - **Link direto para a tela** (ex.: `#egov`) e **sugestões pelo GitHub** na tela inicial.

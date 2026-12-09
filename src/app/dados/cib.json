@@ -1,0 +1,40 @@
+{
+  "sistema": "CIB / SInter",
+  "titulo": "CIB / SInter",
+  "imagens": [
+    "/assets/vitor-mendes-stafusa-o3jiiES00cI-unsplash.webp",
+    "/assets/raphael-nogueira-CErddu-JwKw-unsplash.webp",
+    "/assets/andre-antonelli-R2xICK7sS2U-unsplash.webp"
+  ],
+  "grupos": [
+    {
+      "nome": "São Paulo",
+      "itens": [
+        { "cliente": "Arapei", "url": "https://arapei.geosiap.net.br/cib/" },
+        { "cliente": "Bananal", "url": "https://pmbananal.geosiap.net.br/cib/" },
+        { "cliente": "Canas", "url": "https://canas.geosiap.net.br/cib/" },
+        { "cliente": "Cruzeiro", "url": "https://pmcruzeiro.geosiap.net.br/cib/" },
+        { "cliente": "Jacarei", "url": "https://siap.jacarei.sp.gov.br/cib/" },
+        { "cliente": "Lagoinha", "url": "https://lagoinha.geosiap.net.br/cib/" },
+        { "cliente": "Pedro de Toledo", "url": "https://pedrotoledo.geosiap.net.br:8843/cib/" },
+        { "cliente": "Pindamonhangaba", "url": "https://siapegov.pindamonhangaba.sp.gov.br/cib/" },
+        { "cliente": "Pompéia", "url": "https://siap.pompeia.sp.gov.br/cib/" },
+        { "cliente": "Redenção da Serra", "url": "https://redencaodaserra.geosiap.net.br/cib/" },
+        { "cliente": "Taubaté", "url": "https://taubate.geosiap.net.br/cib/" }
+      ]
+    },
+    {
+      "nome": "Rio de Janeiro",
+      "itens": [
+        { "cliente": "São Gonçalo", "url": "https://sistema.pmsg.rj.gov.br/cib/" },
+        { "cliente": "São Gonçalo Homolog.", "url": "https://homolog-embras.pmsg.rj.gov.br/cib/" }
+      ]
+    },
+    {
+      "nome": "Minas Gerais",
+      "itens": [
+        { "cliente": "Não Utilizado", "url": "" }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,7 @@
       "nome": "Links",
       "itens": [
         { "cliente": "SOS - Legado", "url": "https://sos-legado.embras.net/index.php" },
+        { "cliente": "GeoSiap - Demo", "url": "https://ggdemo.geosiap.net.br" },
         { "cliente": "GeoSiap - EAD", "url": "https://geosiap.eadplataforma.app/" },
         { "cliente": "Geração de N° de série", "url": "https://numeroserie-beta.geosiap.net/#/login" },
         { "cliente": "Github - Geosiap Suporte", "url": "https://github.com/orgs/geosiap-suporte/teams/suporte" },
