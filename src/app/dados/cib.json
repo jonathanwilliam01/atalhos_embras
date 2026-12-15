@@ -20,7 +20,13 @@
         { "cliente": "Pindamonhangaba", "url": "https://siapegov.pindamonhangaba.sp.gov.br/cib/" },
         { "cliente": "Pompéia", "url": "https://siap.pompeia.sp.gov.br/cib/" },
         { "cliente": "Redenção da Serra", "url": "https://redencaodaserra.geosiap.net.br/cib/" },
-        { "cliente": "Taubaté", "url": "https://taubate.geosiap.net.br/cib/" }
+        { "cliente": "Taubaté", "url": "https://taubate.geosiap.net.br/cib/" },
+        { "cliente": "Santa Branca", "url": "https://pmsantabranca.geosiap.net.br/cib/" },
+        { "cliente": "Guaratinguetá", "url": "https://guaratingueta.geosiap.net.br/cib/" },
+        { "cliente": "Queluz", "url": "https://pmqueluz.geosiap.net.br/cib/" },
+        { "cliente": "Biritiba Mirim", "url": "https://pmbiritibamirim.geosiap.net.br/cib/" },
+        { "cliente": "Lorena", "url": "https://siap.lorena.sp.gov.br/cib/" },
+        { "cliente": "Roseira", "url": "https://pmroseira.geosiap.net.br:8443/cib/" }
       ]
     },
     {
