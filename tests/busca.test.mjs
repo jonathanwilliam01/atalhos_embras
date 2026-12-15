@@ -78,3 +78,11 @@ test('todo ícone usado está no icones.scss (rodar node scripts/icones.mjs)', (
   const faltando = iconesUsados(fileURLToPath(new URL('src', raiz))).filter(n => !scss.includes(`.fa-${n} {`));
   assert.deepEqual(faltando, []);
 });
+
+test('sinônimo acha a tela', () => {
+  const nfse = indice.filter(x => /issonline/i.test(x.sistema));
+  assert.ok(nfse.length);
+  assert.ok(buscar('nfse').length >= nfse.length);
+  assert.deepEqual(buscar('nota'), buscar('nfse'));
+  assert.ok(buscar('boleto').length);
+});

@@ -45,6 +45,25 @@ export class AppComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   favoritos = inject(FavoritosService);
   verTodosFavoritos = false;
+  arrastando = '';
+
+  soltar(event: Event, destino: string): void {
+    event.preventDefault();
+    if (this.arrastando) this.favoritos.mover(this.arrastando, destino);
+    this.arrastando = '';
+  }
+
+  // Alt + seta move o favorito focado.
+  teclaAtalho(event: KeyboardEvent, url: string): void {
+    const passo = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[event.key];
+    if (!event.altKey || !passo) return;
+    event.preventDefault();
+    const lista = this.favoritos.favoritos;
+    const alvo = lista[lista.findIndex(f => f.url === url) + passo];
+    if (!alvo) return;
+    this.favoritos.mover(url, alvo.url);
+    setTimeout(() => (document.querySelector(`.atalho[href="${CSS.escape(url)}"]`) as HTMLElement | null)?.focus());
+  }
   verTodosRecentes = false;
   private swUpdate = inject(SwUpdate);
   readonly versoes = inject(VersoesClientesService);

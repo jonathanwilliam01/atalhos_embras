@@ -291,6 +291,14 @@
       "descricao": [
         { "tipo": "novidade", "texto": "CIB / SInter: adicionados os links de Guaratinguetá, Lorena, Queluz e Roseira." }
       ]
+    },
+    {
+      "versao": "V4.26.12.05",
+      "data": "15/12/2026",
+      "descricao": [
+        { "tipo": "novidade", "texto": "Na tela inicial, arraste os favoritos para mudar a ordem (ou use Alt + setas com o favorito em foco)." },
+        { "tipo": "melhoria", "texto": "A busca entende sinônimos: \"nota\", \"2 via\", \"boleto\", \"divida\" e outros acham o sistema certo." }
+      ]
     }
   ]
 }

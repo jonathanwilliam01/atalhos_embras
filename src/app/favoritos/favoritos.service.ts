@@ -84,6 +84,17 @@ export class FavoritosService {
     this.carregar();
   }
 
+  // Põe o favorito `url` na posição de `destino`.
+  mover(url: string, destino: string): void {
+    const urls = ler(CHAVE_FAVORITOS);
+    const de = urls.indexOf(url);
+    const para = urls.indexOf(destino);
+    if (de < 0 || para < 0 || de === para) return;
+    urls.splice(para, 0, ...urls.splice(de, 1));
+    gravar(CHAVE_FAVORITOS, urls);
+    this.carregar();
+  }
+
   registrarAberto(url: string): void {
     const urls = [url, ...ler(CHAVE_RECENTES).filter(u => u !== url)].slice(0, MAX_HISTORICO);
     gravar(CHAVE_RECENTES, urls);

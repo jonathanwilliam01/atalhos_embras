@@ -9,6 +9,8 @@ export interface ItemLink {
   cliente: string;
   url: string;
   inativo?: boolean;
+  // Palavras extras para a busca achar o link.
+  tags?: string;
 }
 
 export interface GrupoLinks {

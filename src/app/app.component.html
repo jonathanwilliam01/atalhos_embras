@@ -33,7 +33,7 @@
           @if (favoritos.favoritos.length) {
             <div class="atalhos-secao">
               <div class="atalhos-titulo"><i class="fa-solid fa-star"></i> Favoritos</div>
-              <ng-container *ngTemplateOutlet="listaAtalhos; context: { $implicit: verTodosFavoritos ? favoritos.favoritos : favoritos.favoritos.slice(0, 3), todos: verTodosFavoritos }"></ng-container>
+              <ng-container *ngTemplateOutlet="listaAtalhos; context: { $implicit: verTodosFavoritos ? favoritos.favoritos : favoritos.favoritos.slice(0, 3), todos: verTodosFavoritos, ordenavel: true }"></ng-container>
               @if (favoritos.favoritos.length > 3) {
                 <button class="atalhos-ver-todos" (click)="verTodosFavoritos = !verTodosFavoritos">
                   {{ verTodosFavoritos ? 'Ver menos' : 'Ver todos (' + favoritos.favoritos.length + ')' }}
@@ -67,10 +67,15 @@
           <button type="button" class="aviso-fechar" (click)="adiarBackup()" title="Lembrar daqui a uma semana"><i class="fa-solid fa-xmark"></i></button>
         </div>
       }
-      <ng-template #listaAtalhos let-itens let-todos="todos">
+      <ng-template #listaAtalhos let-itens let-todos="todos" let-ordenavel="ordenavel">
         <div class="atalhos-lista" [class.expandida]="todos">
           @for (r of itens; track r) {
-            <a class="atalho" [href]="r.url" target="_blank" [title]="r.url">
+            <a class="atalho" [class.arrastando]="arrastando === r.url" [href]="r.url" target="_blank" [title]="r.url"
+              [attr.draggable]="ordenavel ? 'true' : null"
+              (dragstart)="ordenavel && (arrastando = r.url)" (dragend)="arrastando = ''"
+              (dragover)="ordenavel && arrastando && $event.preventDefault()"
+              (drop)="ordenavel && soltar($event, r.url)"
+              (keydown)="ordenavel && teclaAtalho($event, r.url)">
               <span class="atalho-texto">
                 <span class="atalho-cliente">{{ r.cliente }}</span>
                 <span class="atalho-sistema">{{ r.sistema }}</span>

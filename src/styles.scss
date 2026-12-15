@@ -366,3 +366,6 @@ app-root > * {
   i { color: inherit !important; }
   .welcome-notas-btn-versao { background-color: var(--destaque) !important; color: var(--sobre-destaque) !important; }
 }
+
+.atalho[draggable=true] { cursor: grab; }
+.atalho.arrastando { opacity: .4; }

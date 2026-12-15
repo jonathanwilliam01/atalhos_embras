@@ -65,6 +65,20 @@ export function agruparPorCliente(itens: ResultadoBusca[]): GrupoBusca[] {
   return [...grupos.values()];
 }
 
+// Termos equivalentes na busca: digitar um acha os outros.
+export const SINONIMOS: string[][] = [
+  ['nfse', 'nota fiscal', 'nota', 'nf'],
+  ['segunda via', '2 via', '2via', 'guia', 'boleto'],
+  ['divida ativa', 'divida', 'inscritos'],
+  ['itbi', 'transmissao'],
+  ['redesim', 'jucesp', 'empresa'],
+  ['cib', 'sinter', 'cadastro imobiliario']
+];
+
+const ALTERNATIVAS = new Map<string, string[]>(SINONIMOS.flatMap(g => g.map(t => [t, g] as [string, string[]])));
+
+export const alternativas = (termo: string): string[] => ALTERNATIVAS.get(termo) ?? [termo];
+
 // Texto já normalizado de cada item (com nome da tela, título e apelidos): a busca roda a cada tecla.
 export function indexar(telas: Tela[]): { r: ResultadoBusca; texto: string }[] {
   return telas.flatMap(tela =>
@@ -82,17 +96,19 @@ export function indexar(telas: Tela[]): { r: ResultadoBusca; texto: string }[] {
             host: host(item.url),
             homolog: SUFIXO_HOMOLOG.test(sistema) || SUFIXO_HOMOLOG.test(item.cliente)
           };
-          return { r, texto: normalizar(`${tela.nome} ${tela.dados.titulo} ${tela.apelidos ?? ''} ${sistema} ${grupo.nome} ${item.cliente} ${item.url}`) };
+          return { r, texto: normalizar(`${tela.nome} ${tela.dados.titulo} ${tela.apelidos ?? ''} ${item.tags ?? ''} ${sistema} ${grupo.nome} ${item.cliente} ${item.url}`) };
         })
     )
   );
 }
 
-// Todos os termos precisam aparecer, sem acento e em qualquer ordem.
+// Todos os termos precisam aparecer (ou um sinônimo dele), sem acento e em qualquer ordem.
 export function filtrarPorTermo(indice: ResultadoBusca[], textos: string[], termo: string): ResultadoBusca[] {
-  const termos = normalizar(termo).split(/\s+/).filter(Boolean);
+  const normal = normalizar(termo);
+  const termos = (ALTERNATIVAS.has(normal) ? [normal] : normal.split(/\s+/)).filter(Boolean);
   if (!termos.length) return [];
-  return indice.filter((_, i) => termos.every(t => textos[i].includes(t)));
+  const grupos = termos.map(alternativas);
+  return indice.filter((_, i) => grupos.every(g => g.some(t => textos[i].includes(t))));
 }
 
 // Termo que é número de versão (2.2.240): a busca lista quem está nela.
