@@ -14,12 +14,16 @@
         { "cliente": "Bananal", "url": "https://pmbananal.geosiap.net.br/cib/" },
         { "cliente": "Canas", "url": "https://canas.geosiap.net.br/cib/" },
         { "cliente": "Cruzeiro", "url": "https://pmcruzeiro.geosiap.net.br/cib/" },
+        { "cliente": "Guaratinguetá", "url": "https://guaratingueta.geosiap.net.br/cib/" },
         { "cliente": "Jacarei", "url": "https://siap.jacarei.sp.gov.br/cib/" },
         { "cliente": "Lagoinha", "url": "https://lagoinha.geosiap.net.br/cib/" },
+        { "cliente": "Lorena", "url": "https://siap.lorena.sp.gov.br/cib/" },
         { "cliente": "Pedro de Toledo", "url": "https://pedrotoledo.geosiap.net.br:8843/cib/" },
         { "cliente": "Pindamonhangaba", "url": "https://siapegov.pindamonhangaba.sp.gov.br/cib/" },
         { "cliente": "Pompéia", "url": "https://siap.pompeia.sp.gov.br/cib/" },
+        { "cliente": "Queluz", "url": "https://pmqueluz.geosiap.net.br/cib/" },
         { "cliente": "Redenção da Serra", "url": "https://redencaodaserra.geosiap.net.br/cib/" },
+        { "cliente": "Roseira", "url": "https://pmroseira.geosiap.net.br:8443/cib/" },
         { "cliente": "Taubaté", "url": "https://taubate.geosiap.net.br/cib/" }
       ]
     },
