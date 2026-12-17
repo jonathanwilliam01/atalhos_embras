@@ -22,6 +22,7 @@ const Busca = (() => {
           itens.push({
             url: i.url,
             chave: t.versaoApi ?? null,
+            menu: t.menu ?? t.sistema,
             host: host(i.url),
             titulo,
             rotulo: homolog && !/homol/i.test(rotulo) ? `${rotulo} Homolog.` : rotulo,

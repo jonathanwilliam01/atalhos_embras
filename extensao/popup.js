@@ -23,6 +23,8 @@ let sel = 0;
 let fichasAbertas = new Set();
 let grupos = [];
 let aviso;
+let menus = [];
+let menuAberto = null;
 let usos = {};
 let abaHost = '';
 let versoes = {};
@@ -102,14 +104,52 @@ function itensDaAba() {
   return { titulo, itens: indice.itens.filter(i => !i.porSistema && i.titulo === titulo && i.uf === uf).sort((a, b) => a.homolog - b.homolog) };
 }
 
-function linhaItem(i, posicao, comCliente) {
+function linhaItem(i, posicao, comCliente, rotuloHtml) {
   const fav = favoritos.includes(i.url);
   return `<div class="item" data-i="${posicao}" title="${esc(i.url)}">
-    <span class="rot">${comCliente ? `${esc(i.titulo)} <small>·</small> ` : ''}${esc(i.rotulo)}</span>${chipVersao(i)}<span class="host">${esc(i.host)}</span>
+    <span class="rot">${rotuloHtml ?? `${comCliente ? `${esc(i.titulo)} <small>·</small> ` : ''}${esc(i.rotulo)}`}</span>${chipVersao(i)}<span class="host">${esc(i.host)}</span>
     <button data-a="fav" class="${fav ? 'on' : ''}" title="${fav ? 'Remover dos favoritos' : 'Favoritar'}">${ICONES.estrela}</button>
     <button data-a="copiar" title="Copiar link">${ICONES.copiar}</button>
     <button data-a="nome" title="Copiar com o nome (Cliente - Sistema: link)">${ICONES.nome}</button>
   </div>`;
+}
+
+function montarMenus() {
+  const mapa = new Map();
+  for (const i of indice.itens) {
+    const m = mapa.get(i.menu) ?? mapa.set(i.menu, { nome: i.menu, rotulos: new Set(), ufs: new Map(), total: 0 }).get(i.menu);
+    m.rotulos.add(i.rotulo);
+    m.total++;
+    if (!m.ufs.has(i.uf)) m.ufs.set(i.uf, []);
+    m.ufs.get(i.uf).push(i);
+  }
+  menus = [...mapa.values()];
+  for (const m of menus) {
+    m.multi = m.rotulos.size > 1;
+    for (const itens of m.ufs.values()) if (!itens[0].porSistema) itens.sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+  }
+}
+
+function rotuloMenu(i, multi) {
+  if (i.porSistema) return esc(i.rotulo);
+  return multi ? `${esc(i.titulo)} <small>·</small> ${esc(i.rotulo)}` : esc(i.titulo);
+}
+
+function htmlMenus() {
+  let html = '<div class="titulo">Sistemas</div><div class="menus">';
+  for (const m of menus) {
+    const aberto = m.nome === menuAberto;
+    html += `<div class="menu${aberto ? ' aberto' : ''}"><button class="menu-cab" data-a="menu" data-m="${esc(m.nome)}" title="${m.total} links"><span>${esc(m.nome)}</span><small>${m.total}</small></button>`;
+    if (aberto) {
+      for (const [uf, itens] of m.ufs) {
+        html += `<div class="menu-uf"><span>${esc(uf)}</span><small>${itens.length}</small></div><div class="menu-links" data-k="${esc(uf)}">`;
+        for (const i of itens) { html += linhaItem(i, visiveis.length, false, rotuloMenu(i, m.multi)); visiveis.push(i); }
+        html += '</div>';
+      }
+    }
+    html += '</div>';
+  }
+  return html + '</div>';
 }
 
 function htmlFicha(g, n) {
@@ -137,11 +177,12 @@ function desenhar(manter) {
   if (!termo) {
     const daAba = itensDaAba();
     if (daAba) bloco(`Aba atual · ${esc(daAba.titulo)}`, daAba.itens, false);
+    else html += htmlMenus();
     bloco('★ Favoritos', doIndice(favoritos));
     const top = Object.entries(usos).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([u]) => u);
     bloco('Mais usados', doIndice(top).slice(0, 8));
     bloco('Recentes', doIndice(recentes).slice(0, 8));
-    if (!visiveis.length) html = '<div class="vazio">Digite para buscar.<br>Favorite um link com a estrela para vê-lo aqui.</div>';
+    if (!html) html = '<div class="vazio">Digite para buscar.<br>Favorite um link com a estrela para vê-lo aqui.</div>';
   } else {
     grupos = Busca.buscar(indice, termo);
     let usados = 0;
@@ -161,7 +202,9 @@ function desenhar(manter) {
   }
 
   const topo = lista.scrollTop;
+  const internos = new Map([...lista.querySelectorAll('.menu-links')].map(el => [el.dataset.k, el.scrollTop]));
   lista.innerHTML = html;
+  if (manter) lista.querySelectorAll('.menu-links').forEach(el => { el.scrollTop = internos.get(el.dataset.k) ?? 0; });
   carregarVersoes(visiveis);
   if (!manter) sel = 0;
   sel = Math.min(sel, Math.max(visiveis.length - 1, 0));
@@ -188,6 +231,11 @@ lista.addEventListener('click', e => {
   }
   const g = grupos[botao.dataset.g];
   switch (botao.dataset.a) {
+    case 'menu':
+      menuAberto = menuAberto === botao.dataset.m ? null : botao.dataset.m;
+      sel = 0;
+      desenhar(true);
+      return lista.querySelector('.menu.aberto')?.scrollIntoView({ block: 'start' });
     case 'fav': return alternarFavorito(i.url);
     case 'copiar': return copiar(i.url, 'Link copiado');
     case 'nome': return copiar(comNome(i), 'Copiado com o nome');
@@ -224,6 +272,7 @@ document.addEventListener('keydown', e => {
 
 function usar(dados) {
   indice = Busca.indexar(dados);
+  montarMenus();
   versaoDados = dados.portal.versao;
   rodape.textContent = resumo();
   rodape.title = `Dados ${versaoDados}`;
@@ -240,8 +289,21 @@ async function abaAtual() {
 }
 
 // Dados do zip abrem na hora; o portal atualiza em segundo plano e fica em cache.
-async function iniciar() {
+function focar() {
+  window.focus();
   busca.focus();
+  busca.select();
+}
+window.addEventListener('focus', focar);
+document.addEventListener('DOMContentLoaded', focar);
+let tentativas = 0;
+const insistir = setInterval(() => {
+  if ((document.hasFocus() && document.activeElement === busca) || ++tentativas > 20) return clearInterval(insistir);
+  focar();
+}, 50);
+
+async function iniciar() {
+  focar();
   const [guardado, embutido, host] = await Promise.all([
     api.storage.local.get(['dados', 'quando', 'favoritos', 'recentes', 'usos', 'versoes', 'versoesQuando']),
     fetch('dados.json').then(r => r.json()),

@@ -299,6 +299,14 @@
         { "tipo": "novidade", "texto": "Na tela inicial, arraste os favoritos para mudar a ordem (ou use Alt + setas com o favorito em foco)." },
         { "tipo": "melhoria", "texto": "A busca entende sinônimos: \"nota\", \"2 via\", \"boleto\", \"divida\" e outros acham o sistema certo." }
       ]
+    },
+    {
+      "versao": "V4.26.12.06",
+      "data": "17/12/2026",
+      "descricao": [
+        { "tipo": "correcao", "texto": "Extensão: ao abrir pelo atalho, o cursor já fica na barra de pesquisa." },
+        { "tipo": "novidade", "texto": "Extensão: fora de um link de cliente, o início mostra os sistemas do menu lateral em cartões; ao clicar, aparecem os links de cada estado (5 por vez, com rolagem no cartão)." }
+      ]
     }
   ]
 }

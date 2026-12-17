@@ -96,6 +96,16 @@ button svg { width: 14px; height: 14px; fill: currentColor; display: block; }
 .ficha span { flex: 1; min-width: 0; color: var(--texto-2); word-break: break-word; }
 .ficha .todos { margin-top: 4px; width: 100%; border: 1px solid var(--borda); }
 
+.menus { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: 6px; padding: 2px 4px 6px; }
+.menu { min-width: 0; background: var(--campo); border: 1px solid var(--borda); border-radius: 8px; overflow: hidden; }
+.menu.aberto { grid-column: 1 / -1; border-color: var(--destaque); }
+.menu-cab { width: 100%; justify-content: space-between; gap: 6px; padding: 8px 10px; border-radius: 0; color: var(--texto); font-weight: 600; text-align: left; }
+.menu-cab span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-cab small { flex: none; color: var(--texto-3); font-weight: 500; }
+.menu.aberto .menu-cab { color: var(--destaque); }
+.menu-uf { display: flex; gap: 6px; padding: 6px 10px 2px; color: var(--texto-3); font-size: 11px; font-weight: 600; }
+.menu-links { max-height: 160px; overflow-y: auto; margin: 0 4px 6px; scrollbar-width: thin; scrollbar-color: var(--borda) transparent; }
+
 .vazio { padding: 40px 20px; text-align: center; color: var(--texto-3); }
 
 footer {
