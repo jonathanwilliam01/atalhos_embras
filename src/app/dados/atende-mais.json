@@ -41,7 +41,8 @@
       "itens": [
         { "cliente": "Barra do Piraí", "url": "https://barradopirai.geosiap.net.br/arrecadacao/debitos" },
         { "cliente": "Japeri", "url": "https://japeri.geosiap.net.br/arrecadacao/debitos" },
-        { "cliente": "Nilópolis", "url": "https://pmnilopolis.geosiap.net.br/arrecadacao/debitos" }
+        { "cliente": "Nilópolis", "url": "https://pmnilopolis.geosiap.net.br/arrecadacao/debitos" },
+        { "cliente": "São Gonçalo", "url": "https://sistema.pmsg.rj.gov.br/arrecadacao/debitos" }
       ]
     },
     {

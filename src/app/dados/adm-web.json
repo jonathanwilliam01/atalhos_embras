@@ -44,7 +44,8 @@
         { "cliente": "Barra do Piraí", "url": "https://barradopirai.geosiap.net.br/administracao/" },
         { "cliente": "Japeri", "url": "https://japeri.geosiap.net.br/administracao/" },
         { "cliente": "Nilópolis", "url": "https://pmnilopolis.geosiap.net.br/administracao/" },
-        { "cliente": "Nova Iguaçu", "url": "https://pmnovaiguacu.geosiap.net.br/administracao/" }
+        { "cliente": "Nova Iguaçu", "url": "https://pmnovaiguacu.geosiap.net.br/administracao/" },
+        { "cliente": "São Gonçalo", "url": "https://sistema.pmsg.rj.gov.br/administracao/" }
       ]
     },
     {
