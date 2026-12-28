@@ -15,6 +15,8 @@ import { VersoesClientesService } from './versoes/versoes-clientes.service';
 import { copiarVersao } from './shared/copiar-versao';
 import { EpocaComponent } from './epoca/epoca.component';
 import { ExtensaoComponent } from './extensao/extensao.component';
+import { AgradecimentoComponent } from './agradecimento/agradecimento.component';
+import { noPeriodoAgradecimento } from './agradecimento/periodo';
 import { adiarBackupAnotacoes, marcarBackupAnotacoes, precisaBackupAnotacoes } from './clientes/anotacoes';
 
 const CHAVE_NOTAS = 'notasVersaoVistas';
@@ -23,10 +25,11 @@ const LINK_SUGESTAO = 'https://github.com/jonathanwilliam01/atalhos_embras/issue
 const LINK_APP = 'https://atalhos-embras.vercel.app';
 const TEXTO_CONVITE = 'Conhece o Atalhos Embras? Reúne os links dos sistemas de todos os clientes em um só lugar, com busca, favoritos e versões. Acesse:';
 const DIAS_EXIBINDO_NOTAS = 7;
+const CHAVE_AGRADECIMENTO = 'agradecimento2026';
 
 @Component({
     selector: 'app-root',
-    imports: [CommonModule, HeaderComponent, SistemaLinksComponent, NotasVersaoComponent, SugestaoComponent, ClientesComponent, EpocaComponent, ExtensaoComponent],
+    imports: [CommonModule, HeaderComponent, SistemaLinksComponent, NotasVersaoComponent, SugestaoComponent, ClientesComponent, EpocaComponent, ExtensaoComponent, AgradecimentoComponent],
     templateUrl: './app.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./app.component.scss']
@@ -40,6 +43,7 @@ export class AppComponent implements OnInit {
   notasVersaoVisivel = false;
   sobreFerramentas = false;
   extensaoVisivel = false;
+  agradecimentoVisivel = false;
   ultimaVersao = ULTIMA_VERSAO;
   versaoAtual = this.ultimaVersao?.versao ?? '';
   private platformId = inject(PLATFORM_ID);
@@ -208,8 +212,27 @@ export class AppComponent implements OnInit {
     if (this.swUpdate.isEnabled) {
       this.swUpdate.versionUpdates.subscribe(e => { if (e.type === 'VERSION_READY') document.location.reload(); });
     }
-    if (this.deveExibirNotas()) this.notasVersaoVisivel = true;
+    // Um modal por vez: no fim de ano a mensagem vem antes das notas.
+    if (this.deveExibirAgradecimento()) this.agradecimentoVisivel = true;
+    else if (this.deveExibirNotas()) this.notasVersaoVisivel = true;
     this.avisoBackup = precisaBackupAnotacoes();
+  }
+
+  // Uma vez por dia no período; ?agradecimento força para conferir.
+  private deveExibirAgradecimento(): boolean {
+    if (new URLSearchParams(location.search).has('agradecimento')) return true;
+    try {
+      return noPeriodoAgradecimento() && localStorage.getItem(CHAVE_AGRADECIMENTO) !== new Date().toDateString();
+    } catch {
+      return false;
+    }
+  }
+
+  fecharAgradecimento() {
+    this.agradecimentoVisivel = false;
+    try {
+      localStorage.setItem(CHAVE_AGRADECIMENTO, new Date().toDateString());
+    } catch {}
   }
 
   // ?importar={favoritos, recentes, clientes, anotacoes, tema, temaPersonalizado}: vem do Atalhos Tributário ou do link copiado em outro navegador.

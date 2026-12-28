@@ -1,0 +1,27 @@
+<div class="fundo" (click)="fechar()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="agradecimento-titulo" (click)="$event.stopPropagation()">
+    <button type="button" class="fechar" (click)="fechar()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+    <div class="corpo">
+      <img class="logo" src="assets/Logo_(white).png" alt="Embras">
+      <h2 id="agradecimento-titulo">Obrigado por 2026!</h2>
+      <p>Obrigado por usar o Atalhos Embras ao longo deste ano. Cada acesso, ideia e sugestão ajudou a ferramenta a crescer.</p>
+
+      <h3>Principais mudanças do ano</h3>
+      <ul>
+        @for (d of destaques; track d.titulo) {
+          <li><i class="fa-solid {{ d.icone }}"></i><span><strong>{{ d.titulo }}:</strong> {{ d.texto }}</span></li>
+        }
+      </ul>
+
+      <p>Que <strong>2027</strong> seja um ano abençoado, com muita saúde, paz e conquistas para você e sua família. Seguimos juntos!</p>
+
+      <div class="assinatura">
+        <strong>Jonathan William</strong>
+        <span>Grupo Embras®</span>
+      </div>
+    </div>
+    <div class="rodape">
+      <button type="button" class="ok" (click)="fechar()">Feliz 2027!</button>
+    </div>
+  </div>
+</div>

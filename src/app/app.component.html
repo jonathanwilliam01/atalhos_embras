@@ -5,6 +5,11 @@
 @defer (when notasVersaoVisivel) {
   <app-notas-versao [visible]="notasVersaoVisivel" (close)="fecharNotasVersao()"></app-notas-versao>
 }
+@defer (when agradecimentoVisivel) {
+  @if (agradecimentoVisivel) {
+    <app-agradecimento (close)="fecharAgradecimento()"></app-agradecimento>
+  }
+}
 @defer (when sugestaoVisivel) {
   <app-sugestao [visible]="sugestaoVisivel" [link]="linkSugestao" [origem]="'Atalhos Embras ' + versaoAtual" (close)="sugestaoVisivel = false"></app-sugestao>
 }
