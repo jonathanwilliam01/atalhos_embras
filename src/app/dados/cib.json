@@ -24,7 +24,8 @@
         { "cliente": "Queluz", "url": "https://pmqueluz.geosiap.net.br/cib/" },
         { "cliente": "Redenção da Serra", "url": "https://redencaodaserra.geosiap.net.br/cib/" },
         { "cliente": "Roseira", "url": "https://pmroseira.geosiap.net.br:8443/cib/" },
-        { "cliente": "Taubaté", "url": "https://taubate.geosiap.net.br/cib/" }
+        { "cliente": "Taubaté", "url": "https://taubate.geosiap.net.br/cib/" },
+        { "cliente": "Santa Branca", "url": "https://pmsantabranca.geosiap.net.br/cib/" }
       ]
     },
     {
