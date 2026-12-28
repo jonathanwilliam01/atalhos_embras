@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, afterNextRender, signal } from '@angular/core';
 import { EPOCAS, Epoca, epocaDoDia } from './epocas';
+import { noPeriodoBandeira } from '../agradecimento/periodo';
 
 interface Efeito { qtd: number; tam: [number, number]; dur: [number, number]; cores: string[]; frente?: boolean; }
 
@@ -34,7 +35,10 @@ export class EpocaComponent {
 
   constructor() {
     afterNextRender(() => {
-      const forcada = new URLSearchParams(location.search).get('epoca');
+      const params = new URLSearchParams(location.search);
+      // Antes da época: a bandeira vai até 05/01 e o ano-novo acaba em 02/01. ?feliz força.
+      if (params.has('feliz') || noPeriodoBandeira()) document.documentElement.setAttribute('data-feliz', '');
+      const forcada = params.get('epoca');
       const epoca = forcada === 'nenhuma' ? null : EPOCAS.find(e => e === forcada) ?? epocaDoDia();
       if (!epoca) return;
       document.documentElement.setAttribute('data-epoca', epoca);
