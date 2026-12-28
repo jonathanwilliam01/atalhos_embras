@@ -17,6 +17,7 @@ import jucesp from './dados/jucesp.json';
 import links from './dados/links.json';
 import loginNovo from './dados/login-novo.json';
 import novoTransparencia from './dados/novo-transparencia.json';
+import obras from './dados/obras.json';
 import pessoas from './dados/pessoas.json';
 import portalTransparencia from './dados/portal-transparencia.json';
 import segundaVia from './dados/segunda-via.json';
@@ -93,6 +94,7 @@ export const MENU: ItemMenu[] = [
   { nome: 'Facilita-SP', icone: 'fa-solid fa-exchange', tela: { id: 'jucesp', nome: 'Facilita-SP', dados: jucesp, areas: ['arrecadacao'], versao: 'jucesp', apelidos: 'redesim' } },
   { nome: 'Atende Mais', icone: 'fa-solid fa-phone', tela: { id: 'atende_mais', nome: 'Atende Mais', dados: atendeMais, areas: ['arrecadacao'], versao: 'atende-mais' } },
   { nome: 'CIB / SInter', icone: 'fa-solid fa-address-card', tela: { id: 'cib', nome: 'CIB / SInter', dados: cib, areas: ['arrecadacao'], versao: 'cib', apelidos: 'cadastro imobiliario brasileiro sinter' } },
+  { nome: 'Obras', icone: 'fa-solid fa-helmet-safety', tela: { id: 'obras', nome: 'Obras', dados: obras, areas: ['arrecadacao'] } },
   { nome: 'ATEN', icone: 'fa-solid fa-clipboard-list', tela: { id: 'aten', nome: 'ATEN', dados: aten, areas: ['administracao'], versao: 'aten' } },
   { nome: 'GPRO WEB', icone: 'fa-solid fa-folder-open', tela: { id: 'gpro-web', nome: 'GPRO WEB', dados: gproWeb, areas: ['administracao'], versao: 'gpro-web' } },
   { nome: 'ADM-Web', icone: 'fa-solid fa-desktop', tela: { id: 'adm-web', nome: 'ADM-Web', dados: admWeb, areas: ['administracao'] } },

@@ -1,0 +1,33 @@
+{
+  "sistema": "Obras",
+  "titulo": "Obras",
+  "imagens": [
+    "/assets/vitor-mendes-stafusa-o3jiiES00cI-unsplash.webp",
+    "/assets/raphael-nogueira-CErddu-JwKw-unsplash.webp",
+    "/assets/andre-antonelli-R2xICK7sS2U-unsplash.webp"
+  ],
+  "grupos": [
+    {
+      "nome": "São Paulo",
+      "itens": [
+        { "cliente": "Guaratinguetá", "url": "https://guaratingueta.geosiap.net.br/obras" },
+        { "cliente": "Jacarei", "url": "https://siap.jacarei.sp.gov.br/obras" },
+        { "cliente": "Pedro de Toledo", "url": "https://pedrotoledo.geosiap.net.br:8843/obras" },
+        { "cliente": "Santa Branca", "url": "https://pmsantabranca.geosiap.net.br/obras" }
+      ]
+    },
+    {
+      "nome": "Rio de Janeiro",
+      "itens": [
+        { "cliente": "Não Utilizado", "url": "" }
+      ]
+    },
+    {
+      "nome": "Minas Gerais",
+      "itens": [
+        { "cliente": "Itamonte", "url": "https://pmitamonte.geosiap.net.br/obras" },
+        { "cliente": "Pouso Alto", "url": "https://pousoalto.geosiap.net.br/obras" }
+      ]
+    }
+  ]
+}

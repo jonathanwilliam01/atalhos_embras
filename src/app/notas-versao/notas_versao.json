@@ -307,6 +307,13 @@
         { "tipo": "correcao", "texto": "Extensão: ao abrir pelo atalho, o cursor já fica na barra de pesquisa." },
         { "tipo": "novidade", "texto": "Extensão: fora de um link de cliente, o início mostra os sistemas do menu lateral em cartões; ao clicar, aparecem os links de cada estado (5 por vez, com rolagem no cartão)." }
       ]
+    },
+    {
+      "versao": "V4.26.12.07",
+      "data": "28/12/2026",
+      "descricao": [
+        { "tipo": "novidade", "texto": "Obras no menu lateral (área Arrecadação), com os links de Guaratinguetá, Jacarei, Pedro de Toledo, Santa Branca, Itamonte e Pouso Alto." }
+      ]
     }
   ]
 }

@@ -17,7 +17,7 @@ O antigo Atalhos Tributário (https://projeto-tributario.vercel.app/) redirecion
 - **Extensão do navegador** (`extensao/`, Chrome, Edge, Firefox e Vivaldi): **Alt+Q** abre um popup com busca, favoritos, mais usados, recentes, aba atual (links do cliente da aba aberta), versão do sistema em cada link, copiar link (ou com o nome do cliente) e a ficha do cliente. O botão **Extensão** da tela inicial baixa o zip (gerado no build por `scripts/extensao.mjs`) e explica a instalação em cada navegador. Os links vêm embutidos e se atualizam pelo `/assets/dados.json`.
 - **Dados para outros apps**: `/assets/dados.json` (gerado no build por `scripts/expor-dados.mjs`) traz telas, links e clientes (ficha + links por sistema); versões vêm de `/api/versao?sistema=<chave>`. Ambos com CORS aberto (usado pelo git-calm).
 - **E-Gov**: produção, homologação, configurações, Nova Segunda Via, ITBI e Transparência E-Gov.
-- **IssOnline** (produção e homologação), **Facilita-SP / Jucesp**, **Atende Mais** e **CIB / SInter**.
+- **IssOnline** (produção e homologação), **Facilita-SP / Jucesp**, **Atende Mais**, **CIB / SInter** e **Obras**.
 - **ATEN**, **GPRO WEB**, **ADM-Web**, **GCC** (Gestão de Contratos e Convênios) e **Suprimentos**.
 - **Transparência**: Portal da Transparência, Novo Transparência e Inscritos em Dívida.
 - **GoGlobal**, **Setup**, **Pessoas**, **Config Contas** e **Links Úteis** (documentação, wiki, demandas e planilhas).
