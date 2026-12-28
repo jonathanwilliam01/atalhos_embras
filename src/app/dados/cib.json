@@ -25,7 +25,12 @@
         { "cliente": "Redenção da Serra", "url": "https://redencaodaserra.geosiap.net.br/cib/" },
         { "cliente": "Roseira", "url": "https://pmroseira.geosiap.net.br:8443/cib/" },
         { "cliente": "Taubaté", "url": "https://taubate.geosiap.net.br/cib/" },
-        { "cliente": "Santa Branca", "url": "https://pmsantabranca.geosiap.net.br/cib/" }
+        { "cliente": "Santa Branca", "url": "https://pmsantabranca.geosiap.net.br/cib/" },
+        { "cliente": "Caraguatatuba", "url": "https://caraguatatuba.geosiap.net.br/cib/" },
+        { "cliente": "Salesópolis", "url": "https://pmsalesopolis.geosiap.net.br/cib/" },
+        { "cliente": "Guararema", "url": "https://guararema.geosiap.net.br/cib/" },
+        { "cliente": "Silveiras", "url": "https://silveiras.geosiap.net.br/cib/" },
+        { "cliente": "Biritiba Mirim", "url": "https://pmbiritibamirim.geosiap.net.br/cib/" }
       ]
     },
     {
@@ -38,7 +43,7 @@
     {
       "nome": "Minas Gerais",
       "itens": [
-        { "cliente": "Não Utilizado", "url": "" }
+        { "cliente": "Pouso Alto", "url": "https://pousoalto.geosiap.net.br/cib/" }
       ]
     }
   ]
